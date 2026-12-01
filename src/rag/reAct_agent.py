@@ -26,17 +26,19 @@ else:
 # Create ReAct agent prompt
 prompt = ChatPromptTemplate.from_messages([
     ("system", config.prompt("system_prompt")),
-    ("human", "{input}"),
-    ("ai", "{agent_scratchpad}")
+    ("human", "{input}\n\n{agent_scratchpad}")
 ])
 
 # Initialize the ReAct agent and executor
 react_agent = create_react_agent(llm, tools, prompt)
-agent_executor = AgentExecutor(
-    agent=react_agent,
-    tools=tools,
-    handle_parsing_errors=True,
-    max_iterations=2,
-    verbose=True,
-    return_intermediate_steps=True
-)
+def get_agent_executor():
+    tools = [get_retriever()]
+    react_agent = create_react_agent(llm, tools, prompt)
+    return AgentExecutor(
+        agent=react_agent,
+        tools=tools,
+        handle_parsing_errors=True,
+        max_iterations=2,
+        verbose=True,
+        return_intermediate_steps=True,
+    )

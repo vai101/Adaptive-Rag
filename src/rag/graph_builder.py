@@ -8,7 +8,7 @@ from langchain_core.prompts import PromptTemplate
 from langgraph.constants import START, END
 from langgraph.graph.state import StateGraph
 
-from src.rag.reAct_agent import agent_executor
+from src.rag.reAct_agent import get_agent_executor
 from src.rag.retriever_setup import get_retriever
 from src.config.settings import Config
 from src.llms.openai import llm
@@ -77,7 +77,7 @@ def retriever_node(state: State):
         dict: Updated messages with tool calls.
     """
     messages = state["latest_query"]
-    result = agent_executor.invoke({"input": messages})
+    result = get_agent_executor().invoke({"input": messages})
 
     # Extract tool calls
     intermediate_steps = result.get("intermediate_steps", [])
@@ -173,24 +173,10 @@ def generate(state: State):
 
 
 def web_search(state: State):
-    """
-    Search the web for the rewritten query.
-
-    Args:
-        state (State): The current state of the graph.
-
-    Returns:
-        dict: Search results as messages.
-    """
-    # Initialize the Tavily tool
-    search_tool = TavilySearchResults()
-
-    # Search a query
-    result = search_tool.invoke(state["latest_query"])
-
+    search_tool = TavilySearchResults(max_results=5)
+    today = datetime.now().strftime("%B %d, %Y")
+    result = search_tool.invoke(f"{state['latest_query']} {today}")
     contents = [item["content"] for item in result if "content" in item]
-    print(contents)
-
     return {
         "messages": [{"role": "assistant", "content": "\n\n".join(contents)}]
     }
