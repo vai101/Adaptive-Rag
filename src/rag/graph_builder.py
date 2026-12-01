@@ -2,6 +2,8 @@
 Graph builder module for the adaptive RAG system.
 """
 
+from datetime import datetime
+
 from langchain_community.tools import TavilySearchResults
 from langchain_core.messages import AIMessage
 from langchain_core.prompts import PromptTemplate
