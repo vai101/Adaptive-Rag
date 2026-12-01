@@ -10,8 +10,8 @@ import requests
 logger = logging.getLogger(__name__)
 
 # Backend service URLs
-RUST_BASE_URL = "http://localhost:8080/api"
-PYTHON_BASE_URL = "http://127.0.0.1:8000"
+PYTHON_BASE_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
+RUST_BASE_URL = f"{PYTHON_BASE_URL}/api"
 
 
 def create_user(username: str, password: str, api_token: str) -> bool:
@@ -149,7 +149,7 @@ def document_upload_rag(file, description: str) -> bool:
 
     if file:
         files = {"file": (file.name, file, file.type)}
-        response = requests.post(url, files=files, headers=headers)
+        response = requests.post(url, files=files, headers=headers, timeout=60)
         print(response)
 
         if response.status_code == 200:

@@ -39,7 +39,7 @@ if st.session_state.show_logout_confirm:
             for key in list(st.session_state.keys()):
                 del st.session_state[key]
             # Redirect to home page
-            st.switch_page("Home.py")
+            st.switch_page("home.py")
     with col_cancel:
         if st.button("❌ Cancel"):
             st.session_state.show_logout_confirm = False
@@ -68,7 +68,8 @@ with st.sidebar:
         if file_description:
             if file_key not in st.session_state.uploaded_files:
                 # Upload file if not already uploaded
-                success = document_upload_rag(uploaded_file, file_description)
+                with st.spinner("Indexing document... this may take a moment."):
+                    success = document_upload_rag(uploaded_file, file_description)
                 if success:
                     st.success(f"Uploaded: {uploaded_file.name}")
                     st.session_state.uploaded_files[file_key] = True

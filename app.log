@@ -1,0 +1,18 @@
+2026-12-01 14:58:45,743 - INFO - Calling /init, status code: {'api_token': 'f4970252004f8a329f5a0883cfdca6e4'}
+2026-12-01 14:59:21,801 - INFO - API Token received: f4970252004f8a329f5a0883cfdca6e4
+2026-12-01 14:59:51,896 - INFO - Calling /create_user, status code: 500
+2026-12-01 14:59:51,896 - ERROR - Create user failed: 500 - Internal Server Error
+2026-12-01 15:18:42,664 - INFO - Calling /init, status code: {'api_token': 'fb34339db235b762fbbac5166163c05c'}
+2026-12-01 15:19:08,964 - INFO - API Token received: fb34339db235b762fbbac5166163c05c
+2026-12-01 15:19:38,992 - INFO - Calling /create_user, status code: 500
+2026-12-01 15:19:38,992 - ERROR - Create user failed: 500 - Internal Server Error
+2026-12-01 15:34:29,849 - INFO - Calling /init, status code: {'api_token': 'adddf74f236463654378430b6ea26907'}
+2026-12-01 15:34:49,926 - INFO - API Token received: adddf74f236463654378430b6ea26907
+2026-12-01 15:34:51,022 - INFO - Calling /create_user, status code: 200
+2026-12-01 15:35:02,894 - INFO - Calling /login, status code: {'jwt': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ2YWkxMDEiLCJleHAiOjE3OTYyMDU5MDJ9.4DHgVUKzoVwKYvuAumXHpJKdkYGxUmaqQI-yMjxl_ew'}
+2026-12-01 15:49:07,627 - INFO - Calling /init, status code: {'api_token': '54203676aabb7516bf261c717e774f83'}
+2026-12-01 15:49:07,627 - INFO - Calling /init, status code: {'api_token': 'b8a433da504da36b7b79425af207cbcb'}
+2026-12-01 15:55:45,128 - INFO - Calling /login, status code: {'jwt': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ2YWkxMDEiLCJleHAiOjE3OTYyMDcxNDV9.08xTTiaAGZiynHM50TaUJqflehex5zSUPCYi28tb4BM'}
+2026-12-01 16:19:56,069 - INFO - Calling /init, status code: {'api_token': '79ec5d1d1448deecef00d4663d629ef7'}
+2026-12-01 16:20:09,903 - INFO - Calling /login, status code: {'jwt': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ2YWkxMDEiLCJleHAiOjE3OTYyMDg2MDl9.tY_FMbSU0Uj4BuWhMwWuYMucS0Xhi09AxpNBfLh-_v0'}
+2026-12-01 16:39:33,220 - INFO - Calling /init, status code: {'api_token': '981680b4c1811a1ab2e493b1b758fb20'}

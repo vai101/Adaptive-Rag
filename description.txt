@@ -1,1 +1,1 @@
-This tool is designed solely for answering questions related to the content of your uploaded resume. Please use it to inquire specifically about the details and information contained within your document.
+"Use this tool to retrieve information from the uploaded PDF detailing step-by-step guidance on how to approach individuals on LinkedIn for job referrals. This tool should only be used to answer questions specifically related to the content found within this uploaded document."
